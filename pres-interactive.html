@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Інтерактивний комплекс: комп'ютерні презентації</title>
+  <link rel="icon" type="image/jpeg" href="Images/hedgehog.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="presentations.css">
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="main">
+    <h1>Блок 4. Інтерактивний комплекс</h1>
+    <p>Тут зібрано авторські вправи до теми «Комп'ютерні презентації». Перші три працюють просто на цій сторінці, а нижче є вправи, створені в онлайн-сервісах і вбудовані на сторінку.</p>
+
+    <div class="lesson-meta">
+      <span>5 клас</span>
+      <span>Уроки 1, 3, 4, 6</span>
+      <span>Можна проходити на уроці або вдома</span>
+    </div>
+
+    <!-- ============ ВПРАВА 1: УСТАНОВИ ВІДПОВІДНІСТЬ ============ -->
+
+    <h2>Вправа 1. Установи відповідність</h2>
+    <p>Натисни на термін ліворуч, а потім на його пояснення праворуч. Правильна пара зафарбується зеленим.</p>
+
+    <div id="match" class="match" aria-live="polite"></div>
+    <div class="pres-actions">
+      <span class="pres-status" id="match-status">Знайдено 0 з 5</span>
+      <button type="button" class="pres-btn pres-btn--dark" id="match-reset">Почати спочатку</button>
+    </div>
+
+    <!-- ============ ВПРАВА 2: ЗНАЙДИ ПОМИЛКИ ============ -->
+
+    <h2>Вправа 2. Знайди помилки на слайді</h2>
+    <p>На цьому слайді про їжака є 5 помилок оформлення. Натискай на місця, які здаються тобі невдалими.</p>
+
+    <div class="mock-slide" id="slide">
+
+      <span class="fl" id="fl-1" data-id="1" tabindex="0" role="button"
+            data-msg="Заголовок майже не видно: світло-жовтий текст на білому фоні. Потрібен контрастний колір.">
+        <span class="mock-title">Їжак — лісовий мешканець</span>
+      </span>
+
+      <span class="fl" id="fl-2" data-id="2" tabindex="0" role="button"
+            data-msg="Суцільний абзац дрібним шрифтом. На слайді має бути кілька коротких тез, а не весь текст.">
+        <span class="mock-text">Їжак — це невеликий ссавець, який живе в лісах, парках і садах. Тіло їжака вкрите голками, якими він захищається від ворогів. Вдень їжак зазвичай спить у схованці, а вночі виходить шукати їжу. Він харчується комахами, слимаками, хробаками, а іноді ягодами й грибами. Узимку їжак впадає в сплячку, тому восени йому потрібно назбирати достатньо жиру. Їжаки допомагають садівникам, бо поїдають шкідників.</span>
+      </span>
+
+      <span class="fl" id="fl-3" data-id="3" tabindex="0" role="button" style="height:74px;overflow:hidden;"
+            data-msg="Зображення розтягнуте: втрачено пропорції. Розмір треба змінювати за кутовий маркер.">
+        <span class="mock-img" aria-hidden="true">🦔</span>
+      </span>
+
+      <span class="fl" id="fl-4" data-id="4" tabindex="0" role="button"
+            data-msg="Орфографічна помилка: правильно «презентацію».">
+        Цю презинтацію підготував учень 5-Б класу.
+      </span>
+
+      <span class="fl" id="fl-5" data-id="5" tabindex="0" role="button"
+            data-msg="Різні шрифти й яскраві кольори в одному слайді: виглядає хаотично. Потрібен єдиний стиль.">
+        <span class="mock-mix">Їжак любить гриби!!!</span>
+      </span>
+
+    </div>
+
+    <div class="pres-actions">
+      <span class="pres-status" id="flaw-status">Знайдено 0 з 5</span>
+      <button type="button" class="pres-btn pres-btn--dark" id="flaw-show">Показати всі помилки</button>
+      <button type="button" class="pres-btn pres-btn--dark" id="flaw-reset">Спробувати ще раз</button>
+    </div>
+    <ul class="rules-list flaw-list" id="flaw-list"></ul>
+
+    <!-- ============ ВПРАВА 3: ВІКТОРИНА ============ -->
+
+    <h2>Вправа 3. Міні-вікторина</h2>
+    <p>Обери правильну відповідь. Після кожного вибору ти побачиш пояснення.</p>
+
+    <div id="quiz"></div>
+    <div class="pres-actions">
+      <span class="pres-status" id="quiz-status">Відповіли: 0 з 6</span>
+      <button type="button" class="pres-btn pres-btn--dark" id="quiz-reset">Пройти ще раз</button>
+    </div>
+
+    <!-- ============ ВБУДОВАНІ СЕРВІСИ ============ -->
+
+    <h2>Вправи з онлайн-сервісів</h2>
+    <p>Ці вправи створено в безкоштовних сервісах для вчителів і вбудовано сюди. Їх можна відкрити й на повний екран прямо з вікна вправи.</p>
+
+    <h3>Wordwall: «Розсортуй: можна чи не можна брати зображення»</h3>
+    <p>Перетягни кожне зображення чи ситуацію до потрібної групи: «Можна використовувати» або «Спершу потрібен дозвіл».</p>
+    <div class="embed-slot" data-embed="wordwall" data-title="Wordwall: можна чи не можна брати зображення"></div>
+
+    <h3>LearningApps: «Етапи створення презентації»</h3>
+    <p>Розстав кроки створення презентації в правильному порядку: від ідеї до показу.</p>
+    <div class="embed-slot" data-embed="learningapps" data-title="LearningApps: етапи створення презентації"></div>
+
+    <h3>Genially: «Інтерфейс програми для презентацій»</h3>
+    <p>Натискай на цифри на знімку вікна програми й дізнавайся, як називається кожна частина.</p>
+    <div class="embed-slot" data-embed="genially" data-title="Genially: інтерфейс програми для презентацій"></div>
+
+    <p class="note">Підказка для вчителя: у розділі <a href="pres-tasks.html">«Практичні завдання»</a> учні застосовують те, що тренували тут, а результати перевіряються за <a href="pres-assessment.html">рубриками</a>.</p>
+  </main>
+
+  <script src="menu.js"></script>
+
+  <script>
+    /* =====================================================
+       НАЛАШТУВАННЯ ВБУДОВАНИХ СЕРВІСІВ
+       Вставте адресу (src) з коду вбудовування вашої вправи.
+       Поки поле порожнє, на сторінці показується запрошення.
+       ===================================================== */
+    var EMBEDS = {
+      wordwall:     "",   // приклад: https://wordwall.net/embed/xxxxxxxx
+      learningapps: "",   // приклад: https://learningapps.org/watch?v=xxxxxxxx
+      genially:     ""    // приклад: https://view.genial.ly/xxxxxxxx
+    };
+
+    document.querySelectorAll(".embed-slot").forEach(function (slot) {
+      var url = EMBEDS[slot.getAttribute("data-embed")];
+      if (url) {
+        var frame = document.createElement("iframe");
+        frame.src = url;
+        frame.title = slot.getAttribute("data-title");
+        frame.loading = "lazy";
+        frame.setAttribute("allowfullscreen", "");
+        slot.appendChild(frame);
+      } else {
+        slot.innerHTML = '<div class="embed-empty">Ця вправа з\'явиться тут найближчим часом.</div>';
+      }
+    });
+
+    /* =====================================================
+       ВПРАВА 1: УСТАНОВИ ВІДПОВІДНІСТЬ
+       ===================================================== */
+    (function () {
+      var pairs = [
+        ["Слайд", "Окрема «сторінка» презентації"],
+        ["Макет слайда", "Схема розташування заголовка, тексту й зображень на слайді"],
+        ["Тема оформлення", "Готовий набір кольорів і шрифтів для всієї презентації"],
+        ["Ефект зміни слайдів", "Спосіб, у який на екрані з'являється наступний слайд"],
+        ["Показ презентації", "Демонстрація слайдів глядачам на весь екран"]
+      ];
+
+      var box = document.getElementById("match");
+      var status = document.getElementById("match-status");
+      var selected = null;
+      var found = 0;
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function makeItem(text, id, side) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "match-item";
+        b.textContent = text;
+        b.setAttribute("data-id", id);
+        b.setAttribute("data-side", side);
+        b.addEventListener("click", function () { pick(b); });
+        return b;
+      }
+
+      function pick(b) {
+        if (b.classList.contains("done")) return;
+
+        if (!selected) {
+          selected = b;
+          b.classList.add("sel");
+          return;
+        }
+
+        if (selected === b) {
+          b.classList.remove("sel");
+          selected = null;
+          return;
+        }
+
+        if (selected.getAttribute("data-side") === b.getAttribute("data-side")) {
+          selected.classList.remove("sel");
+          selected = b;
+          b.classList.add("sel");
+          return;
+        }
+
+        if (selected.getAttribute("data-id") === b.getAttribute("data-id")) {
+          selected.classList.remove("sel");
+          selected.classList.add("done");
+          b.classList.add("done");
+          found++;
+          status.textContent = found === pairs.length
+            ? "Усі 5 пар знайдено. Молодець!"
+            : "Знайдено " + found + " з " + pairs.length;
+        } else {
+          var old = selected;
+          old.classList.remove("sel");
+          old.classList.add("shake");
+          b.classList.add("shake");
+          setTimeout(function () {
+            old.classList.remove("shake");
+            b.classList.remove("shake");
+          }, 400);
+        }
+        selected = null;
+      }
+
+      function build() {
+        box.innerHTML = "";
+        selected = null;
+        found = 0;
+        status.textContent = "Знайдено 0 з " + pairs.length;
+
+        var left = document.createElement("div");
+        var right = document.createElement("div");
+        left.style.cssText = right.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+
+        pairs.forEach(function (p, i) { left.appendChild(makeItem(p[0], i, "l")); });
+        shuffle(pairs.map(function (p, i) { return i; })).forEach(function (i) {
+          right.appendChild(makeItem(pairs[i][1], i, "r"));
+        });
+
+        box.appendChild(left);
+        box.appendChild(right);
+      }
+
+      document.getElementById("match-reset").addEventListener("click", build);
+      build();
+    })();
+
+    /* =====================================================
+       ВПРАВА 2: ЗНАЙДИ ПОМИЛКИ НА СЛАЙДІ
+       ===================================================== */
+    (function () {
+      var flaws = Array.prototype.slice.call(document.querySelectorAll(".fl"));
+      var status = document.getElementById("flaw-status");
+      var list = document.getElementById("flaw-list");
+      var found = 0;
+
+      function update() {
+        status.textContent = found === flaws.length
+          ? "Знайдено всі 5 помилок. Чудово!"
+          : "Знайдено " + found + " з " + flaws.length;
+      }
+
+      function addMessage(el) {
+        var li = document.createElement("li");
+        li.textContent = el.getAttribute("data-msg");
+        li.setAttribute("data-for", el.id);
+        list.appendChild(li);
+      }
+
+      function mark(el) {
+        if (el.classList.contains("found")) return;
+        el.classList.remove("reveal");
+        el.classList.add("found");
+        found++;
+        addMessage(el);
+        update();
+      }
+
+      flaws.forEach(function (el) {
+        el.addEventListener("click", function () { mark(el); });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            mark(el);
+          }
+        });
+      });
+
+      document.getElementById("flaw-show").addEventListener("click", function () {
+        flaws.forEach(function (el) {
+          if (!el.classList.contains("found")) {
+            el.classList.add("reveal");
+            addMessage(el);
+          }
+        });
+        status.textContent = "Усі помилки показано";
+      });
+
+      document.getElementById("flaw-reset").addEventListener("click", function () {
+        flaws.forEach(function (el) { el.classList.remove("found", "reveal"); });
+        list.innerHTML = "";
+        found = 0;
+        update();
+      });
+    })();
+
+    /* =====================================================
+       ВПРАВА 3: МІНІ-ВІКТОРИНА
+       ===================================================== */
+    (function () {
+      var questions = [
+        {
+          q: "Що таке комп'ютерна презентація?",
+          o: ["Набір слайдів із текстом, зображеннями та іншими об'єктами для показу", "Документ для друку з таблицями", "Програма для малювання", "Електронний лист"],
+          a: 0,
+          e: "Презентація складається зі слайдів, які демонструють глядачам, часто на великому екрані."
+        },
+        {
+          q: "Скільки тексту найкраще розмістити на слайді?",
+          o: ["Усе, що знаю про тему", "Кілька коротких тез", "Лише зображення без жодного слова", "Один великий абзац"],
+          a: 1,
+          e: "Короткі тези легко прочитати й запам'ятати, а розповідь доповнює їх усно."
+        },
+        {
+          q: "Як змінити розмір зображення, щоб воно не спотворилося?",
+          o: ["Потягнути за бічний маркер", "Потягнути за кутовий маркер", "Видалити й вставити знову", "Збільшити шрифт"],
+          a: 1,
+          e: "Кутовий маркер змінює ширину й висоту одночасно, тому пропорції зберігаються."
+        },
+        {
+          q: "Що слід зробити перед використанням чужого зображення з Інтернету?",
+          o: ["Нічого, воно ж у відкритому доступі", "Перевірити, чи його можна використовувати, і вказати джерело", "Змінити його назву", "Зробити його чорно-білим"],
+          a: 1,
+          e: "Зображення можуть мати автора. Використовувати їх можна лише з дозволу або якщо вони вільні для використання."
+        },
+        {
+          q: "Що робить слайд читабельним?",
+          o: ["Світлий текст на світлому фоні", "Багато різних шрифтів", "Контрастний колір тексту й однаковий стиль", "Дуже дрібний шрифт"],
+          a: 2,
+          e: "Контраст і єдиний стиль допомагають глядачам швидко прочитати слайд."
+        },
+        {
+          q: "Що найкраще допоможе вдалому виступу з презентацією?",
+          o: ["Читати весь текст зі слайдів", "Попередньо потренуватися й розповідати своїми словами", "Дуже швидко перемикати слайди", "Говорити тихо"],
+          a: 1,
+          e: "Репетиція допомагає впевнено розповідати, а не читати з екрана."
+        }
+      ];
+
+      var box = document.getElementById("quiz");
+      var status = document.getElementById("quiz-status");
+      var answered = 0;
+      var right = 0;
+
+      function build() {
+        box.innerHTML = "";
+        answered = 0;
+        right = 0;
+        status.textContent = "Відповіли: 0 з " + questions.length;
+
+        questions.forEach(function (item, qi) {
+          var wrap = document.createElement("div");
+          wrap.className = "quiz-q";
+
+          var h = document.createElement("h4");
+          h.textContent = (qi + 1) + ". " + item.q;
+          wrap.appendChild(h);
+
+          var opts = document.createElement("div");
+          opts.className = "quiz-opts";
+
+          var fb = document.createElement("div");
+          fb.className = "quiz-fb";
+          fb.setAttribute("aria-live", "polite");
+
+          item.o.forEach(function (text, oi) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-opt";
+            b.textContent = text;
+            b.addEventListener("click", function () {
+              var all = opts.querySelectorAll(".quiz-opt");
+              all.forEach(function (x) { x.disabled = true; });
+              answered++;
+              if (oi === item.a) {
+                b.classList.add("ok");
+                right++;
+                fb.textContent = "Правильно. " + item.e;
+              } else {
+                b.classList.add("bad");
+                all[item.a].classList.add("ok");
+                fb.textContent = "Не зовсім. " + item.e;
+              }
+              status.textContent = answered === questions.length
+                ? "Результат: " + right + " з " + questions.length
+                : "Відповіли: " + answered + " з " + questions.length;
+            });
+            opts.appendChild(b);
+          });
+
+          wrap.appendChild(opts);
+          wrap.appendChild(fb);
+          box.appendChild(wrap);
+        });
+      }
+
+      document.getElementById("quiz-reset").addEventListener("click", build);
+      build();
+    })();
+  </script>
+
+</body>
+</html>
