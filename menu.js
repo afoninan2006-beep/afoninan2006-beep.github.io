@@ -39,6 +39,16 @@
     { href: "memory.html", text: "Гра на пам'ять" }
   ];
 
+  // Тема «Комп'ютерні презентації» (5 клас)
+  var presPages = [
+    { href: "presentations.html", text: "Про тему" },
+    { href: "pres-passport.html", text: "1. Методичний паспорт" },
+    { href: "pres-lessons.html", text: "2. Розробки уроків" },
+    { href: "pres-tasks.html", text: "3. Практичні завдання" },
+    { href: "pres-interactive.html", text: "4. Інтерактивний комплекс" },
+    { href: "pres-assessment.html", text: "5. Оцінювання" }
+  ];
+
   // Підручники: 5-9 клас
   var textbooks = [
     { href: "class5.html", text: "5 клас" },
@@ -55,7 +65,8 @@
   var inPlan = has(planPages);
   var inProgram = has(programPages);
   var inInteractive = current === "interactive.html";
-  var inMaterials = inPlan || inProgram || inInteractive || current === "materials.html";
+  var inPres = has(presPages);
+  var inMaterials = inPlan || inProgram || inInteractive || inPres || current === "materials.html";
   var inStudentPages = has(studentPages);
   var inStudents = inStudentPages || current === "students.html";
 
@@ -107,7 +118,8 @@
     return hoverMenu("Навчальні матеріали", "materials.html", inMaterials, [
       { href: "class5.1.html", text: PLAN_TITLE, active: inPlan },
       { href: "program5-6.html", text: PROGRAM_TITLE, active: inProgram },
-      { href: "interactive.html", text: "Інтерактивні уроки 5–6 класи", active: inInteractive }
+      { href: "interactive.html", text: "Інтерактивні уроки 5–6 класи", active: inInteractive },
+      { href: "presentations.html", text: "Тема: Комп'ютерні презентації", active: inPres }
     ]);
   }
 
@@ -176,6 +188,13 @@
         items: programPages,
         otherHref: "class5.1.html",
         otherText: PLAN_TITLE
+      };
+    } else if (inPres) {
+      section = {
+        title: "Комп'ютерні презентації, 5 клас",
+        items: presPages,
+        backHref: "materials.html",
+        backText: "Усі навчальні матеріали"
       };
     } else if (inStudentPages) {
       section = {
@@ -266,4 +285,4 @@
     });
   });
 
-})();
+})(); 
