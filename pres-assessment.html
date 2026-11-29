@@ -7,6 +7,42 @@
   <link rel="icon" type="image/jpeg" href="Images/hedgehog.jpg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="presentations.css">
+  <style>
+    /* Стилі діагностичного тесту (лише для цієї сторінки) */
+    .dq { max-width: 780px; margin: 14px 0 30px; }
+    .dq-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: 14.5px; }
+    .dq-progress { height: 10px; margin: 6px 0 16px; overflow: hidden; background: #E4E8EE; border-radius: 999px; }
+    .dq-progress span { display: block; width: 0; height: 100%; background: var(--accent); transition: width .3s; }
+    .dq-card { padding: 20px 22px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 4px 14px rgba(45, 49, 57, .08); }
+    .dq-q { margin: 0 0 14px; color: var(--header); font-size: 19px; font-weight: 700; line-height: 1.5; }
+    .dq-tf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dq-tf .quiz-opt { text-align: center; font-weight: 700; }
+    .dq-order { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .dq-chosen { min-height: 1.6em; margin: 12px 0 0; padding: 10px 14px; font-size: 15px; background: var(--soft-blue); border-radius: 10px; }
+    .dq-slides { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .dq-slide { padding: 8px; font: inherit; text-align: left; background: #fff; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; }
+    .dq-slide:hover:not(:disabled) { border-color: var(--accent); }
+    .dq-slide:disabled { cursor: default; }
+    .dq-slide.ok { background: #E3F2E6; border-color: #6FA77A; }
+    .dq-slide.bad { background: #F8E1DD; border-color: #C0695B; }
+    .dq-slide b { display: block; margin-top: 6px; color: var(--header); text-align: center; }
+    .dq-fb { margin-top: 14px; padding: 12px 14px; font-size: 15.5px; line-height: 1.5; border-radius: 10px; }
+    .dq-fb.ok { background: #E3F2E6; border: 1px solid #6FA77A; }
+    .dq-fb.bad { background: #F8E1DD; border: 1px solid #C0695B; }
+    .dq-next { margin-top: 14px; }
+    .ms { position: relative; aspect-ratio: 16 / 9; padding: 8px 10px; overflow: hidden; background: #fff; border: 1px solid #CFD5DD; border-radius: 6px; }
+    .ms-t { font-size: 16px; font-weight: 700; }
+    .ms ul { margin: 4px 0 0 16px; padding: 0; font-size: 12px; }
+    .ms-w { margin: 4px 0 0; color: #333; font-size: 7.5px; line-height: 1.2; }
+    .ms-i { position: absolute; right: 10px; bottom: 6px; font-size: 28px; }
+    .dq-bar { display: flex; gap: 4px; margin: 8px 0; }
+    .dq-bar i { flex: 1; height: 10px; background: #E4E8EE; border-radius: 999px; }
+    .dq-bar.high i.on { background: #6FA77A; }
+    .dq-bar.mid i.on { background: #E3B04B; }
+    .dq-bar.low i.on { background: #C0695B; }
+    .dq-total { margin: 0 0 6px; color: var(--header); font-size: 20px; font-weight: 700; }
+    @media (max-width: 600px) { .dq-tf { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
@@ -80,20 +116,9 @@
     <!-- ============ ДІАГНОСТИЧНИЙ ТЕСТ ============ -->
 
     <h2 id="test">2. Діагностичний тест</h2>
-    <p>Тест допомагає визначити, у якій групі результатів потрібне надолуження. Він складається з 12 запитань, по 3 на кожну групу результатів. Оцінку він не виставляє: це діагностика, а не контрольна робота.</p>
+    <p>Тест допомагає зрозуміти, у якій групі результатів потрібне надолуження. Запитання з'являються по одному: вибір відповіді, «правда чи неправда», розстановка слайдів по порядку й вибір найкращого слайда. Після кожної відповіді ти бачиш пояснення. Оцінки тест не виставляє, це діагностика.</p>
 
-    <div id="diag"></div>
-
-    <div class="pres-actions">
-      <button type="button" class="pres-btn" id="diag-check">Показати результат</button>
-      <button type="button" class="pres-btn pres-btn--dark" id="diag-reset">Пройти ще раз</button>
-      <span class="pres-status" id="diag-status">Відповіли: 0 з 12</span>
-    </div>
-
-    <div class="result-box" id="diag-result" aria-live="polite">
-      <b>Результат діагностики за групами</b>
-      <div class="result-grid" id="diag-grid"></div>
-    </div>
+    <div class="dq" id="dq" aria-live="polite"></div>
 
     <!-- ============ НАДОЛУЖЕННЯ ============ -->
 
@@ -120,7 +145,7 @@
         <p><b>Вправа «Виправ слайд»:</b></p>
         <ol class="rules-list">
           <li>Відкрий слайд, який ти зробив раніше.</li>
-          <li>Скороти текст до 3 рядків і застосуй тему оформлення.</li>
+          <li>Скороти текст до 3 рядків і зроби заголовки однаковими.</li>
           <li>Зміни розмір зображення за кутовий маркер.</li>
         </ol>
         <p><b>Контрольне міні-завдання:</b> створи 2 слайди в єдиному стилі: титульний і слайд із зображенням і підписом.</p>
@@ -197,10 +222,10 @@
             <td class="nowrap">ГР 2</td>
           </tr>
           <tr>
-            <td>Забагато шрифтів і ефектів</td>
+            <td>Забагато шрифтів і кольорів</td>
             <td>Кожен слайд оформлено по-різному</td>
-            <td>Захоплення можливостями програми</td>
-            <td>Застосування однієї теми оформлення, правило «2 шрифти, 3 кольори»</td>
+            <td>Захоплення різними можливостями програми</td>
+            <td>Однаковий шрифт і колір заголовків, правило «2 шрифти, 3 кольори»</td>
             <td class="nowrap">ГР 2</td>
           </tr>
           <tr>
@@ -247,52 +272,88 @@
 
   <script>
     /* =====================================================
-       ДІАГНОСТИЧНИЙ ТЕСТ (12 запитань, 4 групи результатів)
+       ДІАГНОСТИЧНИЙ ТЕСТ: 12 запитань, по 3 на кожну групу результатів
+       Запитання показуються по одному, після відповіді є пояснення
        ===================================================== */
     (function () {
-      var groups = {
-        1: "ГР 1. Працює з інформацією, даними, моделями",
-        2: "ГР 2. Створює інформаційні продукти",
-        3: "ГР 3. Працює в цифровому середовищі",
-        4: "ГР 4. Безпечно та відповідально працює з ІТ"
+      var GROUPS = {
+        1: "ГР 1. Інформація й дані",
+        2: "ГР 2. Створення презентації",
+        3: "ГР 3. Цифрове середовище",
+        4: "ГР 4. Безпека й відповідальність"
       };
 
-      // Перший варіант у кожному запитанні — правильний. Порядок варіантів перемішується під час показу.
-      var questions = [
-        { g: 1, q: "Що найкраще розмістити на слайді про життя їжака?",
-          o: ["Три короткі тези про життя їжака", "Увесь параграф із підручника", "Лише назву тварини", "Усі факти, які відомі"] },
-        { g: 1, q: "Як найкраще розташувати слайди про їжака?",
-          o: ["За логікою: хто це, де живе, чим харчується, висновок", "У випадковому порядку", "Від найкоротшого слайда до найдовшого", "Порядок не має значення"] },
-        { g: 1, q: "Як перевірити, чи правдива інформація, знайдена в Інтернеті?",
-          o: ["Порівняти з підручником або іншим надійним джерелом", "Якщо в тексті багато окличних знаків, то це правда", "Якщо її поширили багато людей, то вона точно правдива", "Перевіряти не потрібно"] },
+      var SLIDE_HTML = {
+        good: '<div class="ms"><div class="ms-t" style="color:#2D3139">Їжак</div><ul style="color:#2D3139"><li>Ссавець</li><li>Живе в лісі</li><li>Їсть комах</li></ul><span class="ms-i">🦔</span></div>',
+        wall: '<div class="ms"><div class="ms-t" style="color:#2D3139">Їжак</div><p class="ms-w">Їжак — це невеликий ссавець, який живе в лісах, парках і садах. Тіло їжака вкрите голками, якими він захищається від ворогів. Вдень їжак зазвичай спить у схованці, а вночі виходить шукати їжу. Він харчується комахами, слимаками, хробаками, а іноді ягодами й грибами. Узимку їжак впадає в сплячку.</p></div>',
+        low: '<div class="ms"><div class="ms-t" style="color:#F2E6A6">Їжак</div><ul style="color:#E8E8E8"><li>Ссавець</li><li>Живе в лісі</li><li>Їсть комах</li></ul><span class="ms-i">🦔</span></div>'
+      };
 
-        { g: 2, q: "Що потрібно зробити, щоб додати до презентації нову сторінку?",
-          o: ["Створити (додати) новий слайд", "Створити нову папку", "Закрити програму", "Видалити слайд"] },
-        { g: 2, q: "Чому не варто використовувати багато різних шрифтів і кольорів на слайді?",
-          o: ["Слайд стає хаотичним і важко читається", "Комп'ютер працюватиме повільніше", "Презентацію не можна буде зберегти", "Зображення зникнуть"] },
-        { g: 2, q: "Як змінити порядок слайдів у презентації?",
-          o: ["Перетягнути слайд в області слайдів на нове місце", "Видалити презентацію й створити заново", "Збільшити розмір шрифту", "Закрити презентацію"] },
+      var Q = [
+        { g: 1, type: "choice",
+          q: "Потрібно скоротити речення для слайда: «Їжак — це невеликий ссавець, який живе в лісах і садах, а вночі виходить шукати комах і слимаків». Який варіант найкращий?",
+          o: ["Їжак: ссавець, живе в лісі, вночі шукає їжу", "Усе речення без змін", "Тільки слово «Їжак»", "Їжаки бувають різні"],
+          e: "Коротка теза передає головне, а подробиці ти розкажеш уголос." },
 
-        { g: 3, q: "Куди слід зберегти файл презентації?",
-          o: ["У свою папку, дати зрозумілу назву", "На робочий стіл під назвою «Нова презентація»", "У папку іншого учня", "Не зберігати"] },
-        { g: 3, q: "Як запустити показ презентації?",
-          o: ["Скористатися командою показу слайдів", "Закрити програму", "Створити новий слайд", "Видалити всі слайди"] },
-        { g: 3, q: "Яка комбінація клавіш допомагає скасувати останню дію?",
-          o: ["Ctrl + Z", "Ctrl + P", "Ctrl + S", "Alt + F4"] },
+        { g: 1, type: "order",
+          q: "Розстав слайди презентації про їжака в логічному порядку. Натискай на картки по черзі.",
+          items: ["Хто такий їжак?", "Де він живе?", "Чим харчується?", "Як допомогти їжакам?"],
+          e: "Логічний порядок іде від загального до конкретного, а наприкінці стоїть висновок або заклик." },
 
-        { g: 4, q: "Скільки часу безперервної роботи за комп'ютером допустимо для учнів 5 класу?",
-          o: ["Не більше 20 хвилин", "Увесь урок без перерви", "Дві години", "Час не обмежено"] },
-        { g: 4, q: "Що потрібно зробити з чужим зображенням, яке ти хочеш вставити в презентацію?",
-          o: ["Перевірити, чи його можна використовувати, і вказати джерело", "Нічого, усе з Інтернету вільне", "Змінити його назву", "Зробити його чорно-білим"] },
-        { g: 4, q: "Що робити, якщо від комп'ютера з'явився запах гару?",
-          o: ["Негайно повідомити вчителя", "Продовжити роботу", "Самостійно розібрати системний блок", "Накрити монітор паперовим аркушем"] }
+        { g: 1, type: "tf",
+          q: "Якщо інформацію можна знайти в Інтернеті, її не потрібно перевіряти.",
+          a: false,
+          e: "Інформацію варто порівняти з підручником або іншим надійним джерелом." },
+
+        { g: 2, type: "slides",
+          q: "Який слайд оформлено найкраще?",
+          order: ["good", "wall", "low"], right: "good",
+          e: "Найкращий слайд має короткі тези, контрастний колір і зображення без спотворення. Суцільний дрібний текст важко читати, а світлий текст на світлому фоні майже не видно." },
+
+        { g: 2, type: "choice",
+          q: "Ти розтягнув зображення за бічний маркер, і воно спотворилося. Що найкраще зробити?",
+          o: ["Скасувати дію (Ctrl + Z) і змінити розмір за кутовий маркер", "Видалити слайд", "Збільшити шрифт", "Нічого, так красивіше"],
+          e: "Кутовий маркер змінює ширину й висоту разом, тому пропорції зберігаються." },
+
+        { g: 2, type: "choice",
+          q: "Як змінити порядок слайдів у презентації?",
+          o: ["Перетягнути слайд в області слайдів на нове місце", "Видалити презентацію й створити заново", "Збільшити розмір шрифту", "Закрити презентацію"],
+          e: "У програмі слайди переміщують перетягуванням в області слайдів." },
+
+        { g: 3, type: "choice",
+          q: "Ти закрив програму й не можеш знайти свою презентацію. Що найімовірніше сталося?",
+          o: ["Файл збережено в іншу папку або з незрозумілою назвою", "Комп'ютер сам видалив файл", "Файли зберігаються лише один день", "Програма не вміє зберігати"],
+          e: "Тому файл слід зберігати у свою папку й давати йому зрозумілу назву, наприклад Тварина_Прізвище." },
+
+        { g: 3, type: "choice",
+          q: "Яка комбінація клавіш скасовує останню дію?",
+          o: ["Ctrl + Z", "Ctrl + P", "Ctrl + S", "Alt + F4"],
+          e: "Ctrl + Z скасовує останню дію. Ctrl + S зберігає файл, Ctrl + P друкує, Alt + F4 закриває вікно." },
+
+        { g: 3, type: "order",
+          q: "Як створити слайд із зображенням? Розстав кроки по черзі.",
+          items: ["Додати новий слайд", "Вибрати макет із місцем для зображення", "Вставити зображення", "Підписати зображення"],
+          e: "Спочатку створюємо слайд і макет, потім додаємо зображення й підпис." },
+
+        { g: 4, type: "tf",
+          q: "П'ятикласник може безперервно працювати за комп'ютером цілий урок без перерви.",
+          a: false,
+          e: "Для учнів 5 класу безперервна робота за комп'ютером не має перевищувати 20 хвилин, потім потрібна перерва й гімнастика для очей." },
+
+        { g: 4, type: "choice",
+          q: "Ти хочеш вставити в презентацію чуже зображення з Інтернету. Що слід зробити?",
+          o: ["Перевірити, чи його можна використовувати, і вказати джерело", "Нічого, усе з Інтернету вільне", "Змінити назву файлу", "Зробити зображення чорно-білим"],
+          e: "Зображення мають авторів. Використовувати їх можна з дозволу або якщо вони вільні для використання, і джерело слід вказувати." },
+
+        { g: 4, type: "choice",
+          q: "Від системного блока з'явився запах гару. Що робити?",
+          o: ["Негайно повідомити вчителя", "Продовжити роботу", "Самостійно розібрати системний блок", "Накрити монітор аркушем паперу"],
+          e: "У такій ситуації самому нічого не роблять: вчитель вимкне обладнання за правилами безпеки." }
       ];
 
-      var box = document.getElementById("diag");
-      var status = document.getElementById("diag-status");
-      var result = document.getElementById("diag-result");
-      var grid = document.getElementById("diag-grid");
-      var picked = [];
+      var box = document.getElementById("dq");
+      var idx = 0;
+      var results = [];
 
       function shuffle(arr) {
         var a = arr.slice();
@@ -303,101 +364,203 @@
         return a;
       }
 
-      function build() {
-        box.innerHTML = "";
-        result.classList.remove("show");
-        grid.innerHTML = "";
-        picked = [];
-        status.textContent = "Відповіли: 0 з " + questions.length;
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
 
-        questions.forEach(function (item, qi) {
-          picked[qi] = null;
+      function header() {
+        var wrap = document.createElement("div");
+        var meta = el("div", "dq-meta");
+        meta.appendChild(el("span", "", "Запитання " + (idx + 1) + " з " + Q.length));
+        meta.appendChild(el("span", "", GROUPS[Q[idx].g]));
+        var bar = el("div", "dq-progress");
+        var fill = document.createElement("span");
+        fill.style.width = (idx / Q.length * 100) + "%";
+        bar.appendChild(fill);
+        wrap.appendChild(meta);
+        wrap.appendChild(bar);
+        return wrap;
+      }
 
-          var wrap = document.createElement("div");
-          wrap.className = "quiz-q";
-
-          var h = document.createElement("h4");
-          var tag = document.createElement("span");
-          tag.className = "quiz-tag";
-          tag.textContent = "ГР " + item.g;
-          h.appendChild(tag);
-          h.appendChild(document.createTextNode((qi + 1) + ". " + item.q));
-          wrap.appendChild(h);
-
-          var opts = document.createElement("div");
-          opts.className = "quiz-opts";
-
-          var order = shuffle(item.o.map(function (t, i) { return i; }));
-          order.forEach(function (oi) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "quiz-opt";
-            b.textContent = item.o[oi];
-            b.addEventListener("click", function () {
-              opts.querySelectorAll(".quiz-opt").forEach(function (x) { x.classList.remove("picked"); });
-              b.classList.add("picked");
-              picked[qi] = oi;
-              var n = picked.filter(function (x) { return x !== null; }).length;
-              status.textContent = "Відповіли: " + n + " з " + questions.length;
-            });
-            opts.appendChild(b);
-          });
-
-          wrap.appendChild(opts);
-          box.appendChild(wrap);
+      // Показує пояснення й кнопку «Далі»
+      function finish(card, ok, explanation) {
+        results[idx] = ok;
+        var fb = el("div", "dq-fb " + (ok ? "ok" : "bad"), (ok ? "Правильно. " : "Не зовсім. ") + explanation);
+        card.appendChild(fb);
+        var next = el("button", "pres-btn dq-next", idx === Q.length - 1 ? "Показати результат" : "Далі");
+        next.type = "button";
+        next.addEventListener("click", function () {
+          idx++;
+          if (idx < Q.length) render(); else showResult();
         });
+        card.appendChild(next);
+        next.focus();
       }
 
-      function levelText(score) {
-        if (score === 3) return "достатній або високий рівень";
-        if (score === 2) return "середній рівень";
-        return "початковий рівень";
+      function renderChoice(card, item) {
+        var opts = el("div", "quiz-opts");
+        shuffle(item.o.map(function (t, i) { return i; })).forEach(function (oi) {
+          var b = el("button", "quiz-opt", item.o[oi]);
+          b.type = "button";
+          b.addEventListener("click", function () {
+            var all = opts.querySelectorAll(".quiz-opt");
+            all.forEach(function (x) { x.disabled = true; if (x.textContent === item.o[0]) x.classList.add("ok"); });
+            if (oi !== 0) b.classList.add("bad");
+            finish(card, oi === 0, item.e);
+          });
+          opts.appendChild(b);
+        });
+        card.appendChild(opts);
       }
 
-      function check() {
-        var answered = picked.filter(function (x) { return x !== null; }).length;
-        if (answered < questions.length) {
-          status.textContent = "Спочатку дай відповідь на всі запитання (" + answered + " з " + questions.length + ")";
-          return;
+      function renderTF(card, item) {
+        var opts = el("div", "dq-tf");
+        [["Правда", true], ["Неправда", false]].forEach(function (p) {
+          var b = el("button", "quiz-opt", p[0]);
+          b.type = "button";
+          b.addEventListener("click", function () {
+            var all = opts.querySelectorAll(".quiz-opt");
+            all.forEach(function (x) { x.disabled = true; });
+            var ok = p[1] === item.a;
+            b.classList.add(ok ? "ok" : "bad");
+            finish(card, ok, item.e);
+          });
+          opts.appendChild(b);
+        });
+        card.appendChild(opts);
+      }
+
+      function renderOrder(card, item) {
+        var chosen = [];
+        var grid = el("div", "dq-order");
+        var line = el("div", "dq-chosen", "Твій порядок: ще нічого не обрано");
+        var buttons = [];
+
+        function refresh() {
+          line.textContent = chosen.length
+            ? "Твій порядок: " + chosen.map(function (t, i) { return (i + 1) + ") " + t; }).join("  ")
+            : "Твій порядок: ще нічого не обрано";
         }
 
-        var score = { 1: 0, 2: 0, 3: 0, 4: 0 };
-        questions.forEach(function (item, qi) {
-          if (picked[qi] === 0) score[item.g]++;
-        });
-
-        grid.innerHTML = "";
-        [1, 2, 3, 4].forEach(function (g) {
-          var div = document.createElement("div");
-          div.className = "result-item";
-          var html = "<b>" + groups[g] + "</b>" +
-                     "<span>Правильно: " + score[g] + " з 3 (" + levelText(score[g]) + ")</span>";
-          if (score[g] < 3) {
-            html += '<a href="#rec-' + g + '">Відкрити картку надолуження</a>';
-          } else {
-            html += "<span>Надолуження не потрібне.</span>";
-          }
-          div.innerHTML = html;
-          grid.appendChild(div);
-        });
-
-        result.classList.add("show");
-        status.textContent = "Тест завершено";
-
-        // Підсвічуємо правильні та неправильні відповіді
-        box.querySelectorAll(".quiz-q").forEach(function (wrap, qi) {
-          var buttons = wrap.querySelectorAll(".quiz-opt");
-          buttons.forEach(function (b) { b.disabled = true; });
-          buttons.forEach(function (b) {
-            if (b.textContent === questions[qi].o[0]) b.classList.add("ok");
-            else if (b.classList.contains("picked")) b.classList.add("bad");
+        shuffle(item.items).forEach(function (t) {
+          var b = el("button", "quiz-opt", t);
+          b.type = "button";
+          b.addEventListener("click", function () {
+            b.disabled = true;
+            b.classList.add("picked");
+            chosen.push(t);
+            refresh();
+            if (chosen.length === item.items.length) {
+              var ok = chosen.every(function (x, i) { return x === item.items[i]; });
+              buttons.forEach(function (x) { x.disabled = true; });
+              reset.remove();
+              line.textContent += ok ? "" : "  | Правильний порядок: " + item.items.map(function (x, i) { return (i + 1) + ") " + x; }).join("  ");
+              finish(card, ok, item.e);
+            }
           });
+          buttons.push(b);
+          grid.appendChild(b);
         });
+
+        var reset = el("button", "pres-btn pres-btn--dark dq-next", "Почати спочатку");
+        reset.type = "button";
+        reset.addEventListener("click", function () {
+          chosen = [];
+          buttons.forEach(function (x) { x.disabled = false; x.classList.remove("picked"); });
+          refresh();
+        });
+
+        card.appendChild(grid);
+        card.appendChild(line);
+        card.appendChild(reset);
       }
 
-      document.getElementById("diag-check").addEventListener("click", check);
-      document.getElementById("diag-reset").addEventListener("click", build);
-      build();
+      function renderSlides(card, item) {
+        var names = ["Слайд А", "Слайд Б", "Слайд В"];
+        var grid = el("div", "dq-slides");
+        var order = shuffle(item.order);
+        order.forEach(function (key, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "dq-slide";
+          b.setAttribute("data-key", key);
+          b.innerHTML = SLIDE_HTML[key] + "<b>" + names[i] + "</b>";
+          b.addEventListener("click", function () {
+            grid.querySelectorAll(".dq-slide").forEach(function (x) {
+              x.disabled = true;
+              if (x.getAttribute("data-key") === item.right) x.classList.add("ok");
+            });
+            var ok = key === item.right;
+            if (!ok) b.classList.add("bad");
+            finish(card, ok, item.e);
+          });
+          grid.appendChild(b);
+        });
+        card.appendChild(grid);
+      }
+
+      function render() {
+        box.innerHTML = "";
+        box.appendChild(header());
+        var item = Q[idx];
+        var card = el("div", "dq-card");
+        card.appendChild(el("p", "dq-q", item.q));
+        if (item.type === "choice") renderChoice(card, item);
+        if (item.type === "tf") renderTF(card, item);
+        if (item.type === "order") renderOrder(card, item);
+        if (item.type === "slides") renderSlides(card, item);
+        box.appendChild(card);
+      }
+
+      function showResult() {
+        var score = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        var total = 0;
+        Q.forEach(function (item, i) {
+          if (results[i]) { score[item.g]++; total++; }
+        });
+
+        box.innerHTML = "";
+        var res = el("div", "result-box show");
+        res.appendChild(el("p", "dq-total", "Результат: " + total + " з " + Q.length));
+        res.appendChild(el("span", "", "Нижче видно, у яких групах результатів ти почуваєшся впевнено, а де варто потренуватися."));
+
+        var grid = el("div", "result-grid");
+        [1, 2, 3, 4].forEach(function (g) {
+          var s = score[g];
+          var item = el("div", "result-item");
+          item.appendChild(el("b", "", GROUPS[g]));
+
+          var bar = el("div", "dq-bar " + (s === 3 ? "high" : s === 2 ? "mid" : "low"));
+          for (var k = 0; k < 3; k++) {
+            var seg = document.createElement("i");
+            if (k < s) seg.className = "on";
+            bar.appendChild(seg);
+          }
+          item.appendChild(bar);
+
+          item.appendChild(el("span", "", s + " з 3: " + (s === 3 ? "упевнено, надолуження не потрібне" : s === 2 ? "добре, але є над чим попрацювати" : "потрібне надолуження")));
+
+          if (s < 3) {
+            var a = document.createElement("a");
+            a.href = "#rec-" + g;
+            a.textContent = "Відкрити картку надолуження";
+            item.appendChild(a);
+          }
+          grid.appendChild(item);
+        });
+        res.appendChild(grid);
+        box.appendChild(res);
+
+        var again = el("button", "pres-btn pres-btn--dark dq-next", "Пройти ще раз");
+        again.type = "button";
+        again.addEventListener("click", function () { idx = 0; results = []; render(); });
+        box.appendChild(again);
+      }
+
+      render();
     })();
   </script>
 
