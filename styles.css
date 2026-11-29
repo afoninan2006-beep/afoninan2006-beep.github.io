@@ -2313,3 +2313,565 @@ body > .layout {
     padding: 6px 18px 12px;
   }
 }
+
+
+/* ==========================================================
+   ТЕМА «КОМП'ЮТЕРНІ ПРЕЗЕНТАЦІЇ» (5 клас)
+   Додано в кінець styles.css (окремий файл presentations.css більше не потрібен)
+   ========================================================== */
+
+/* ---------- Картки п'яти блоків ---------- */
+
+.pres-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 18px 0 8px;
+}
+
+.main a.pres-card {
+  display: block;
+  padding: 20px 22px;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(45, 49, 57, .08);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.main a.pres-card:hover {
+  color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(45, 49, 57, .16);
+}
+
+.pres-card__num {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--header);
+  border-radius: 50%;
+}
+
+.pres-card__title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--header);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.pres-card__text {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- Три рівні складності ---------- */
+
+.tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 14px 0 24px;
+  align-items: start;
+}
+
+.level-card--base { border-top-color: #6FA77A; }
+.level-card--mid  { border-top-color: #E3B04B; }
+.level-card--adv  { border-top-color: #C0695B; }
+
+.level-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--header);
+  border-radius: 999px;
+}
+
+.main .level-card p,
+.main .level-card li {
+  font-size: 15.5px;
+}
+
+/* ---------- Чекліст (кроки практичної роботи) ---------- */
+
+.checklist {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  color: var(--ink);
+  line-height: 1.55;
+  border-bottom: 1px dashed var(--border);
+}
+
+.checklist input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--header);
+  cursor: pointer;
+}
+
+.checklist li.done span {
+  color: #98A0AB;
+  text-decoration: line-through;
+}
+
+/* ---------- Технологічні карти ---------- */
+
+.tcard {
+  margin: 22px 0 30px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(45, 49, 57, .08);
+}
+
+.tcard__head {
+  padding: 14px 22px;
+  color: #fff;
+  background: var(--header);
+  border-bottom: 3px solid var(--accent);
+}
+
+.main .tcard__head h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+}
+
+.tcard__head span {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.tcard__body {
+  padding: 8px 22px 16px;
+}
+
+.tcard .table-wrap {
+  margin: 10px 0 14px;
+}
+
+.table td ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.table td.nowrap {
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  color: var(--header);
+  font-size: 13px;
+  font-weight: 700;
+  background: #F6E7C3;
+  border: 1px solid #E3B04B;
+  border-radius: 999px;
+}
+
+/* ---------- Інтерактивні вправи ---------- */
+
+.pres-btn {
+  padding: 11px 24px;
+  color: var(--header);
+  font: inherit;
+  font-weight: 700;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .2s, filter .2s;
+}
+
+.pres-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.pres-btn--dark {
+  color: #fff;
+  background: var(--header);
+  border-bottom: 3px solid var(--accent);
+  border-radius: 10px;
+}
+
+.pres-btn:focus-visible,
+.quiz-opt:focus-visible,
+.match-item:focus-visible,
+.fl:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pres-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.pres-status {
+  color: var(--header);
+  font-weight: 700;
+}
+
+/* вікторина */
+
+.quiz-q {
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.main .quiz-q h4 {
+  margin: 0 0 4px;
+  color: var(--header);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.quiz-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 9px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--header);
+  border-radius: 999px;
+}
+
+.quiz-opts {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quiz-opt {
+  padding: 10px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  background: var(--soft-blue);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.quiz-opt.picked {
+  background: #F6E7C3;
+  border-color: var(--accent);
+}
+
+.quiz-opt.ok {
+  background: #E3F2E6;
+  border-color: #6FA77A;
+}
+
+.quiz-opt.bad {
+  background: #F8E1DD;
+  border-color: #C0695B;
+}
+
+.quiz-opt:disabled {
+  cursor: default;
+}
+
+.quiz-fb {
+  min-height: 1.2em;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* підсумок тесту */
+
+.result-box {
+  display: none;
+  margin: 18px 0;
+  padding: 18px 22px;
+  background: var(--soft-blue);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: 14px;
+}
+
+.result-box.show {
+  display: block;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.result-item {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.result-item b {
+  display: block;
+  color: var(--header);
+}
+
+.result-item span {
+  display: block;
+  margin: 4px 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+
+/* відповідність термінів */
+
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin: 14px 0;
+}
+
+.match-item {
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.45;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.match-item:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.match-item.sel {
+  background: #F6E7C3;
+  border-color: var(--accent);
+}
+
+.match-item.done {
+  color: #2C5B36;
+  background: #E3F2E6;
+  border-color: #6FA77A;
+  cursor: default;
+}
+
+.match-item.shake {
+  animation: shake .35s;
+  border-color: #C0695B;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* «Знайди помилки на слайді» */
+
+.mock-slide {
+  position: relative;
+  max-width: 640px;
+  margin: 14px 0;
+  padding: 22px 26px 26px;
+  background: #fff;
+  border: 3px solid var(--header);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(45, 49, 57, .18);
+}
+
+.fl {
+  display: block;
+  margin-bottom: 10px;
+  padding: 4px 6px;
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fl.found {
+  border-color: #6FA77A;
+  background: rgba(111, 167, 122, .12);
+}
+
+.fl.reveal {
+  border-color: #C0695B;
+  background: rgba(192, 105, 91, .10);
+}
+
+.mock-title {
+  color: #F2E6A6;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.mock-text {
+  color: #333;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.mock-img {
+  display: inline-block;
+  font-size: 56px;
+  line-height: 1;
+  transform: scale(2.2, .7);
+  transform-origin: left center;
+  margin: 14px 0 22px 10px;
+}
+
+.mock-mix {
+  color: #E02020;
+  font-family: "Brush Script MT", "Comic Sans MS", cursive;
+  font-size: 22px;
+}
+
+.flaw-list {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* ---------- Місце для вбудованих вправ (iframe) ---------- */
+
+.embed-slot {
+  margin: 14px 0 30px;
+}
+
+.embed-slot iframe {
+  display: block;
+  width: 100%;
+  min-height: 460px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(45, 49, 57, .08);
+}
+
+.embed-empty {
+  padding: 26px 22px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  text-align: center;
+  background: var(--soft-blue);
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+}
+
+/* ---------- Розкривні блоки ---------- */
+
+.main details {
+  margin: 10px 0;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.main details summary {
+  color: var(--header);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.main details[open] summary {
+  margin-bottom: 8px;
+}
+
+/* ---------- Адаптивність ---------- */
+
+@media (max-width: 900px) {
+  .tri-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .match {
+    grid-template-columns: 1fr;
+  }
+
+  .tcard__body {
+    padding: 6px 14px 14px;
+  }
+
+  .mock-slide {
+    padding: 14px;
+  }
+}
+
+/* ---------- Друк карток ---------- */
+
+@media print {
+  .header,
+  .site-footer,
+  .sidenav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .layout,
+  .main {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  .tri-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .level-card {
+    break-inside: avoid;
+  }
+}
